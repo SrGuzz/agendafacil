@@ -288,6 +288,7 @@ def main():
     gv.SAIDA = SAIDA
     gv.TAKES = gv.TAKES / "curto"
     gv.FILTRO_VIDEO = FILTRO_VIDEO
+    gv.__doc__ = __doc__  # o --help mostra a descrição da versão curta
     gv.main()
 
 
