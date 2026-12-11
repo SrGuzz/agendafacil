@@ -1,0 +1,23 @@
+$ -m locust -f C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\performance\locustfile.py --headless -u 30 -r 30 -t 1m --host http://127.0.0.1:8001 --csv C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\evidencias\desempenho\exp-C --csv-full-history --html C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\evidencias\desempenho\exp-C.html --only-summary --stop-timeout 5
+
+[2026-12-11 08:27:31,110] BOOK-U1AIR7G6NQ/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-11 08:27:31,110] BOOK-U1AIR7G6NQ/INFO/locust.main: Run time limit set to 60 seconds
+[2026-12-11 08:27:31,110] BOOK-U1AIR7G6NQ/INFO/locust.runners: Ramping to 30 users at a rate of 30.00 per second
+[2026-12-11 08:27:31,110] BOOK-U1AIR7G6NQ/INFO/locust.runners: All users spawned: {"AgendaFacilUser": 30} (30 total users)
+[2026-12-11 08:28:01,132] BOOK-U1AIR7G6NQ/WARNING/root: CPU usage above 90%! This may constrain your throughput and may even give inconsistent response time measurements! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+[2026-12-11 08:28:30,331] BOOK-U1AIR7G6NQ/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-11 08:28:30,832] BOOK-U1AIR7G6NQ/WARNING/locust.runners: CPU usage was too high at some point during the test! See https://docs.locust.io/en/stable/running-distributed.html for how to distribute the load over multiple CPU cores or machines
+[2026-12-11 08:28:30,890] BOOK-U1AIR7G6NQ/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /appointments/availability                                                 47777     0(0.00%) |     35       3    1683     21 |  800.07        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     47777     0(0.00%) |     35       3    1683     21 |  800.07        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /appointments/availability                                                         21     31     42     48     63     89    160    230    670   1200   1683  47777
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             21     31     42     48     63     89    160    230    670   1200   1683  47777
+

@@ -1,0 +1,67 @@
+# Execução do FI-07 ANTES da correção da condição de corrida (2026-12-11 08:21:17)
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Scripts\python.exe
+metadata: {'Python': '3.12.5', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.48.0', 'bdd': '9.0.1', 'html': '4.2.0', 'metadata': '3.1.1'}}
+rootdir: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil
+configfile: pytest.ini
+plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1, html-4.2.0, metadata-3.1.1
+collecting ... collected 1 item
+
+tests/fault_injection/test_fault_injection.py::test_fi07_latencia_na_verificacao_nao_permite_agendamento_duplicado FAILED [100%]
+
+================================== FAILURES ===================================
+_____ test_fi07_latencia_na_verificacao_nao_permite_agendamento_duplicado _____
+
+app = <fastapi.applications.FastAPI object at 0x000001841C17A180>
+
+    def test_fi07_latencia_na_verificacao_nao_permite_agendamento_duplicado(app):
+        """Ponto de injeção: AppointmentRepository.find_active_overlapping().
+    
+        Falha: atraso de 300 ms logo após a consulta de conflitos (banco lento),
+        enquanto dois clientes tentam reservar o MESMO horário ao mesmo tempo.
+        Esperado (RN04): exatamente um pedido é confirmado (201) e o outro é
+        rejeitado (409). Nunca podem existir dois agendamentos ativos sobrepostos.
+        """
+        original_check = AppointmentRepository.find_active_overlapping
+    
+        def slow_check(self, start_at, end_at):
+            result = original_check(self, start_at, end_at)
+            time.sleep(0.3)  # janela entre "verificar" e "gravar"
+            return result
+    
+        results: dict[str, int] = {}
+    
+        def book(name: str):
+            with TestClient(app, raise_server_exceptions=False) as own_client:
+                results[name] = own_client.post("/appointments",
+                                                json=booking("10:00", name=name)).status_code
+    
+        with patch.object(AppointmentRepository, "find_active_overlapping", slow_check):
+            threads = [threading.Thread(target=book, args=(n,)) for n in ("Cliente A", "Cliente B")]
+            for t in threads:
+                t.start()
+                time.sleep(0.05)
+            for t in threads:
+                t.join(timeout=30)
+    
+        with TestClient(app) as client:
+            active = client.get("/appointments", params={"status": "ATIVO"}).json()
+    
+>       assert sorted(results.values()) == [201, 409], f"respostas: {results}"
+E       AssertionError: respostas: {'Cliente A': 201, 'Cliente B': 201}
+E       assert [201, 201] == [201, 409]
+E         
+E         At index 1 diff: 201 != 409
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               201,
+E         -     409,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\fault_injection\test_fault_injection.py:273: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/fault_injection/test_fault_injection.py::test_fi07_latencia_na_verificacao_nao_permite_agendamento_duplicado
+============================== 1 failed in 0.75s ==============================

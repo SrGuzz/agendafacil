@@ -1,0 +1,80 @@
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (builtins.Exception) database is locked
+[SQL: INJECTED FAULT]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (builtins.Exception) disk I/O error
+[SQL: INJECTED FAULT]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (builtins.Exception) no such table: appointments
+[SQL: INJECTED FAULT]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (builtins.Exception) no such table: appointments
+[SQL: INJECTED FAULT]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (builtins.Exception) unable to open database file
+[SQL: INJECTED FAULT]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+ERROR    agendafacil:main.py:79 Erro inesperado: INJECTED FAULT: bug após o INSERT
+Traceback (most recent call last):
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\app\main.py", line 101, in create_appointment
+    return agenda.create_appointment(payload.client_name, payload.client_contact,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\app\services.py", line 104, in create_appointment
+    self.appointments.add(appointment)
+  File "C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\tests\fault_injection\test_fault_injection.py", line 192, in add_then_crash
+    raise RuntimeError("INJECTED FAULT: bug após o INSERT")
+RuntimeError: INJECTED FAULT: bug após o INSERT
+ERROR    agendafacil:main.py:62 Falha de infraestrutura: (sqlite3.OperationalError) database is locked
+[SQL: BEGIN IMMEDIATE]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)

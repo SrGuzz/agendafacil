@@ -1,0 +1,48 @@
+{
+  "ambiente": {
+    "data": "2026-12-11T08:26:56",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "processador": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "nucleos_logicos": 22,
+    "python": "3.12.5",
+    "endpoint": "GET /appointments/availability?service_id={1..5}&date=2030-01-15",
+    "servidor": "uvicorn, 1 worker, SQLite em arquivo",
+    "gerador_de_carga": "Locust na mesma máquina, sem tempo de espera entre requisições"
+  },
+  "experimentos": [
+    {
+      "experimento": "A",
+      "usuarios": 10,
+      "duracao": "1m",
+      "inicio": "2026-12-11T08:24:46",
+      "fim": "2026-12-11T08:25:48",
+      "agendamentos_na_base": 374,
+      "requisicoes": 22490,
+      "falhas": 0,
+      "tempo_medio_ms": 26.11,
+      "mediana_ms": 26.0,
+      "p95_ms": 38.0,
+      "p99_ms": 48.0,
+      "max_ms": 267.67,
+      "rps": 378.47,
+      "taxa_erros_pct": 0.0
+    },
+    {
+      "experimento": "B",
+      "usuarios": 30,
+      "duracao": "1m",
+      "inicio": "2026-12-11T08:25:54",
+      "fim": "2026-12-11T08:26:56",
+      "agendamentos_na_base": 374,
+      "requisicoes": 24361,
+      "falhas": 0,
+      "tempo_medio_ms": 72.85,
+      "mediana_ms": 71.0,
+      "p95_ms": 97.0,
+      "p99_ms": 110.0,
+      "max_ms": 357.43,
+      "rps": 410.27,
+      "taxa_erros_pct": 0.0
+    }
+  ]
+}

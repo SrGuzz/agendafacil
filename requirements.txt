@@ -1,0 +1,14 @@
+# Aplicação
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+
+# Testes (BDD, Fault Injection e relatórios)
+pytest==9.2.0
+pytest-bdd==9.0.1
+pytest-html==4.2.0
+httpx==0.29.0
+
+# Teste de desempenho
+locust==2.48.0

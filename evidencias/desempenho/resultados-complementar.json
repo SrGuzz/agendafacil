@@ -1,0 +1,18 @@
+{
+  "experimento": "C",
+  "usuarios": 30,
+  "workers_uvicorn": 4,
+  "duracao": "1m",
+  "inicio": "2026-12-11T08:27:29",
+  "fim": "2026-12-11T08:28:30",
+  "agendamentos_na_base": 374,
+  "requisicoes": 47777,
+  "falhas": 0,
+  "tempo_medio_ms": 35.44,
+  "mediana_ms": 21.0,
+  "p95_ms": 89.0,
+  "p99_ms": 230.0,
+  "max_ms": 1683.72,
+  "rps": 800.07,
+  "taxa_erros_pct": 0.0
+}

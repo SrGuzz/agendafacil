@@ -1,0 +1,59 @@
+# Desafio 1 - BDD | execução em 2026-12-11 08:29:52
+$ python -m pytest tests/bdd -v --gherkin-terminal-reporter
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Scripts\python.exe
+metadata: {'Python': '3.12.5', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.48.0', 'bdd': '9.0.1', 'html': '4.2.0', 'metadata': '3.1.1'}}
+rootdir: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil
+configfile: pytest.ini
+plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1, html-4.2.0, metadata-3.1.1
+collecting ... collected 11 items
+
+tests/bdd/test_agendamento.py::test_agendamento_realizado_com_sucesso 
+Funcionalidade: Realizar agendamento de serviços
+    Cenário: Agendamento realizado com sucesso PASSED
+
+tests/bdd/test_agendamento.py::test_impedir_agendamento_em_horário_ocupado 
+Funcionalidade: Realizar agendamento de serviços
+    Cenário: Impedir agendamento em horário ocupado PASSED
+
+tests/bdd/test_agendamento.py::test_permitir_agendamento_que_começa_exatamente_quando_o_anterior_termina 
+Funcionalidade: Realizar agendamento de serviços
+    Cenário: Permitir agendamento que começa exatamente quando o anterior termina PASSED
+
+tests/bdd/test_agendamento.py::test_rejeitar_agendamento_que_viola_regras_de_validação[-(11) 99999-0000-Corte de cabelo-amanh\xe3-10:00-DADOS_CLIENTE_OBRIGATORIOS] 
+Funcionalidade: Realizar agendamento de serviços
+    Esquema do Cenário: Rejeitar agendamento que viola regras de validação PASSED
+
+tests/bdd/test_agendamento.py::test_rejeitar_agendamento_que_viola_regras_de_validação[Maria Silva--Corte de cabelo-amanh\xe3-10:00-DADOS_CLIENTE_OBRIGATORIOS] 
+Funcionalidade: Realizar agendamento de serviços
+    Esquema do Cenário: Rejeitar agendamento que viola regras de validação PASSED
+
+tests/bdd/test_agendamento.py::test_rejeitar_agendamento_que_viola_regras_de_validação[Maria Silva-(11) 99999-0000-Tatuagem-amanh\xe3-10:00-SERVICO_NAO_CADASTRADO] 
+Funcionalidade: Realizar agendamento de serviços
+    Esquema do Cenário: Rejeitar agendamento que viola regras de validação PASSED
+
+tests/bdd/test_agendamento.py::test_rejeitar_agendamento_que_viola_regras_de_validação[Maria Silva-(11) 99999-0000-Corte de cabelo-ontem-10:00-DATA_PASSADA] 
+Funcionalidade: Realizar agendamento de serviços
+    Esquema do Cenário: Rejeitar agendamento que viola regras de validação PASSED
+
+tests/bdd/test_agendamento.py::test_rejeitar_agendamento_que_viola_regras_de_validação[Maria Silva-(11) 99999-0000-Corte de cabelo-amanh\xe3-17:45-FORA_DO_HORARIO_DE_FUNCIONAMENTO] 
+Funcionalidade: Realizar agendamento de serviços
+    Esquema do Cenário: Rejeitar agendamento que viola regras de validação PASSED
+
+tests/bdd/test_cancelamento.py::test_cancelar_agendamento_libera_o_horário 
+Funcionalidade: Cancelar agendamento
+    Cenário: Cancelar agendamento libera o horário PASSED
+
+tests/bdd/test_cancelamento.py::test_impedir_o_cancelamento_de_um_agendamento_já_cancelado 
+Funcionalidade: Cancelar agendamento
+    Cenário: Impedir o cancelamento de um agendamento já cancelado PASSED
+
+tests/bdd/test_cancelamento.py::test_impedir_o_cancelamento_de_um_agendamento_inexistente 
+Funcionalidade: Cancelar agendamento
+    Cenário: Impedir o cancelamento de um agendamento inexistente PASSED
+
+- generated json file: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\evidencias\bdd\cucumber.json -
+- generated xml file: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\evidencias\bdd\junit.xml -
+- Generated html report: file:///C:/Users/Albert%20Luis/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/93c1b6b3-daa5-47d8-af18-3eb2833140cc/b7f8efd1-e868-4f81-98d6-2a92db4095d9/scratch-2026-12-11-218122/agendafacil/evidencias/bdd/relatorio.html -
+============================= 11 passed in 0.71s ==============================

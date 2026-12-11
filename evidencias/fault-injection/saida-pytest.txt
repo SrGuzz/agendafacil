@@ -1,0 +1,22 @@
+# Desafio 2 - Fault Injection | execução em 2026-12-11 08:29:55 (depois da correção do FI-07)
+$ python -m pytest tests/fault_injection -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Albert Luis\AppData\Local\Temp\claude\s\533772483661\scratchpad\venv\Scripts\python.exe
+metadata: {'Python': '3.12.5', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.48.0', 'bdd': '9.0.1', 'html': '4.2.0', 'metadata': '3.1.1'}}
+rootdir: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil
+configfile: pytest.ini
+plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1, html-4.2.0, metadata-3.1.1
+collecting ... collected 7 items
+
+tests/fault_injection/test_fault_injection.py::test_fi01_falha_ao_persistir_agendamento_nao_deixa_dado_parcial PASSED [ 14%]
+tests/fault_injection/test_fault_injection.py::test_fi02_falha_ao_cancelar_preserva_status_ativo_e_horario_ocupado PASSED [ 28%]
+tests/fault_injection/test_fault_injection.py::test_fi03_falha_na_verificacao_de_conflito_nao_confirma_agendamento PASSED [ 42%]
+tests/fault_injection/test_fault_injection.py::test_fi04_banco_indisponivel_na_consulta_de_servicos PASSED [ 57%]
+tests/fault_injection/test_fault_injection.py::test_fi05_erro_inesperado_apos_insert_e_desfeito PASSED [ 71%]
+tests/fault_injection/test_fault_injection.py::test_fi06_banco_bloqueado_por_outra_conexao PASSED [ 85%]
+tests/fault_injection/test_fault_injection.py::test_fi07_latencia_na_verificacao_nao_permite_agendamento_duplicado PASSED [100%]
+
+- generated xml file: C:\Users\Albert Luis\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\93c1b6b3-daa5-47d8-af18-3eb2833140cc\b7f8efd1-e868-4f81-98d6-2a92db4095d9\scratch-2026-12-11-218122\agendafacil\evidencias\fault-injection\junit.xml -
+- Generated html report: file:///C:/Users/Albert%20Luis/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/93c1b6b3-daa5-47d8-af18-3eb2833140cc/b7f8efd1-e868-4f81-98d6-2a92db4095d9/scratch-2026-12-11-218122/agendafacil/evidencias/fault-injection/relatorio.html -
+============================== 7 passed in 2.73s ==============================
