@@ -1,0 +1,2 @@
+# Dependências extras, usadas só para gerar o vídeo (video/gravar_video.py)
+playwright==1.66.0

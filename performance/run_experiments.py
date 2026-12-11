@@ -9,7 +9,8 @@ Para cada experimento, em condições equivalentes:
 
 Uso (na raiz do projeto, com o ambiente virtual ativo):
     python performance/run_experiments.py            # A e B, 1 minuto cada
-    python performance/run_experiments.py --duration 10s   # ensaio rápido
+    python performance/run_experiments.py --duration 15s --out ensaio-desempenho
+                                                     # ensaio rápido, em outra pasta
     python performance/run_experiments.py --complementar   # experimento C (4 workers)
 """
 import argparse
@@ -104,10 +105,19 @@ def run_experiment(name: str, users: int, duration: str, workers: int = 1) -> di
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--duration", default="1m")
+    parser.add_argument("--out", default=None,
+                        help="pasta de saída (padrão: evidencias/desempenho). Use outra "
+                             "pasta em ensaios, para não sobrescrever as evidências oficiais")
     parser.add_argument("--complementar", action="store_true",
                         help="roda só o experimento C (30 usuários, 4 workers) para "
                              "validar a melhoria proposta; não altera A e B")
     args = parser.parse_args()
+    global OUT_DIR
+    if args.out:
+        OUT_DIR = Path(args.out).resolve()
+    elif args.duration != "1m" and not args.complementar:
+        parser.error("ensaios com --duration diferente de 1m precisam de --out <pasta>, "
+                     "para não sobrescrever as evidências oficiais em evidencias/desempenho")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.complementar:

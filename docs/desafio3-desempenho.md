@@ -161,7 +161,7 @@ Fonte: `evidencias/desempenho/resultados-complementar.json`, `exp-C.html`.
 ```powershell
 python performance/run_experiments.py                 # experimentos A e B (cerca de 2,5 min)
 python performance/run_experiments.py --complementar  # experimento C (cerca de 1 min)
-python performance/run_experiments.py --duration 15s  # ensaio rápido
+python performance/run_experiments.py --duration 15s --out ensaio-desempenho  # ensaio rápido, sem tocar nas evidências
 ```
 
 Os números variam de uma máquina para outra. O que deve se repetir é o

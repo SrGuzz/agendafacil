@@ -4,7 +4,9 @@ API REST para agendamento de serviços. Sobre ela foram aplicadas três técnica
 de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 
 > **Equipe:** _preencher com os nomes e as matrículas dos integrantes_
-> **Vídeo demonstrativo:** _incluir o link do vídeo_
+>
+> **Vídeo demonstrativo:** [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4)
+> (15 min 22 s, sem narração, com legendas; capítulos abaixo)
 
 ## Resumo
 
@@ -13,6 +15,30 @@ de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 | **1. BDD** | 7 cenários em Gherkin (português), executados como 11 casos com pytest-bdd: sucesso, falha e regras de negócio | 11/11 passando. Mutações na RN04 foram detectadas pelos cenários. |
 | **2. Fault Injection** | 7 cenários automatizados: exceções no commit, na consulta e na verificação de conflito, erro inesperado após o INSERT, **lock real** do SQLite e **latência com concorrência** | 7/7 passando. **O FI-07 encontrou um defeito real** (agendamento duplicado sob concorrência), que foi corrigido com `BEGIN IMMEDIATE`. |
 | **3. Desempenho** | Locust, `GET /appointments/availability`, A = 10 usuários e B = 30 usuários, 1 min cada, mais um experimento complementar C com 4 workers | A: 378 req/s, média 26 ms, p95 38 ms, 0% de erros. B: 410 req/s, média 73 ms, p95 97 ms, 0% de erros. C: 800 req/s. |
+
+## Vídeo demonstrativo
+
+[`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4) (MP4, 1920×1080,
+15 min 22 s). O vídeo é **sem narração**: as explicações aparecem em cartões e legendas na tela. A API, o
+Swagger, os testes e o Locust aparecem **executando de verdade**, gravados em 11/12/2026.
+
+| Tempo | Parte |
+|---|---|
+| 00:00 | Abertura |
+| 00:48 | **1. Apresentação do sistema:** contexto, requisitos, regras e tecnologias |
+| 02:20 | API iniciada ao vivo e demonstração de RF01 a RF05 no Swagger |
+| 04:03 | **2. BDD:** cenários em Gherkin |
+| 05:53 | Execução ao vivo dos testes BDD (11 de 11) |
+| 06:15 | **3. Fault Injection:** pontos de injeção e código de um teste |
+| 08:08 | Execução ao vivo dos testes de Fault Injection (7 de 7) |
+| 08:59 | FI-07: defeito reproduzido ao vivo, correção e teste passando |
+| 10:10 | **4. Teste de desempenho:** planejamento e scripts |
+| 11:09 | Locust ao vivo com 10 e depois 30 usuários |
+| 12:27 | Relatórios oficiais, métricas e comparação dos experimentos A e B |
+| 14:37 | **5. Conclusão:** aprendizados, limitações e melhorias |
+
+O checklist que liga cada item pedido no enunciado ao momento do vídeo, e as instruções para gerar o
+vídeo de novo, estão em [docs/roteiro-video.md](docs/roteiro-video.md).
 
 ## Tecnologias
 
@@ -47,8 +73,9 @@ agendafacil/
 │   ├── locustfile.py           Usuário virtual do Locust
 │   ├── seed_perf.py            Massa de dados idêntica para cada experimento
 │   └── run_experiments.py      Orquestra os experimentos A, B (e C)
-├── docs/                       Documentação de cada desafio e roteiro do vídeo
+├── docs/                       Documentação de cada desafio e do vídeo
 ├── evidencias/                 Saídas e relatórios das execuções reais
+├── video/                      Vídeo demonstrativo (MP4) e o gerador automatizado
 ├── requirements.txt, pytest.ini
 └── Dockerfile, docker-compose.yml (opcionais)
 ```
@@ -59,7 +86,7 @@ agendafacil/
 - [Desafio 1: BDD](docs/desafio1-bdd.md)
 - [Desafio 2: Fault Injection](docs/desafio2-fault-injection.md)
 - [Desafio 3: Teste de desempenho](docs/desafio3-desempenho.md)
-- [Roteiro do vídeo demonstrativo](docs/roteiro-video.md)
+- [Vídeo demonstrativo: capítulos, checklist do enunciado e como foi gerado](docs/roteiro-video.md)
 
 ## Instalação
 
@@ -170,7 +197,7 @@ python performance/run_experiments.py --complementar
 Ensaio rápido, por exemplo para o vídeo:
 
 ```powershell
-python performance/run_experiments.py --duration 15s
+python performance/run_experiments.py --duration 15s --out ensaio-desempenho
 ```
 
 Também dá para usar a interface web do Locust, com a API já rodando na porta 8000:

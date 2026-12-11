@@ -7,3 +7,6 @@ __pycache__/
 *.db-journal
 .idea/
 .vscode/
+ensaio-desempenho/
+demo-video*.db
+performance/demo-video*.db
