@@ -5,7 +5,9 @@ Arquivo: [`video/AgendaFacil-video-demonstrativo.mp4`](../video/AgendaFacil-vide
 
 O vídeo é **sem narração**: as explicações aparecem em cartões e em legendas na
 parte de baixo da tela. Tudo o que aparece executando (a API, o Swagger, os
-testes e o Locust) foi **gravado ao vivo**, sem edição, em 11/12/2026.
+testes e o Locust) foi **gravado ao vivo** em 11/12/2026. Cada um dos seis
+capítulos (abertura e as cinco partes) é uma tomada contínua, sem cortes; o
+vídeo final é só a junção dessas seis tomadas, em ordem.
 
 ## Capítulos
 
@@ -60,8 +62,9 @@ Chrome sem janela (via Playwright) e grava a tela quadro a quadro pelo DevTools.
   (código HTTP de cada chamada, `11 passed`, `7 passed`, os dois `201` do FI-07
   sem a correção etc.). Se algo der diferente, o capítulo é regravado.
 - **Fonte única dos números:** os slides de desempenho leem
-  `evidencias/desempenho/resultados.json`, então os valores do vídeo são os
-  mesmos dos documentos.
+  `evidencias/desempenho/resultados.json`, a mesma fonte dos documentos. Pode
+  haver diferença só no arredondamento da última casa: o tempo médio de B
+  (72,85 ms no JSON) aparece como 72,8 ms no vídeo e 72,9 ms nos documentos.
 - **Sem alterar a aplicação:** para mostrar o defeito do FI-07, um plugin de
   teste ([`video/sem_correcao_fi07.py`](../video/sem_correcao_fi07.py)) desliga
   a correção só dentro daquela execução do pytest.
