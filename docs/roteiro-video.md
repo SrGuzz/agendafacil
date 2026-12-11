@@ -2,12 +2,13 @@
 
 Há duas versões, gravadas ao vivo pelo mesmo gerador e **sem narração**: as
 explicações aparecem em cartões e em legendas na parte de baixo da tela. As duas
-cobrem os cinco itens que o enunciado pede para o vídeo.
+cobrem os cinco itens que o enunciado pede para o vídeo. A versão curta é a
+entregue; a completa fica como material complementar.
 
 | Versão | Arquivo | Duração |
 |---|---|---|
-| Curta, com foco na execução | [`video/AgendaFacil-video-curto.mp4`](../video/AgendaFacil-video-curto.mp4) | 6 min 35 s |
-| Completa, com mais explicações | [`video/AgendaFacil-video-demonstrativo.mp4`](../video/AgendaFacil-video-demonstrativo.mp4) | 15 min 24 s |
+| **Curta, com foco na execução (versão entregue)** | [`video/AgendaFacil-video-curto.mp4`](../video/AgendaFacil-video-curto.mp4) | 6 min 35 s |
+| Completa, com mais explicações (complementar) | [`video/AgendaFacil-video-demonstrativo.mp4`](../video/AgendaFacil-video-demonstrativo.mp4) | 15 min 24 s |
 
 ## Versão curta
 
