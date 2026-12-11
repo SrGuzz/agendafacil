@@ -25,7 +25,7 @@ class DataPassada(AppError):  # RN03
     code = "DATA_PASSADA"
 
 
-class ForaDoHorarioDeFuncionamento(AppError):  # RN08 (regra complementar da equipe)
+class ForaDoHorarioDeFuncionamento(AppError):  # RN08 (regra complementar)
     status_code = 422
     code = "FORA_DO_HORARIO_DE_FUNCIONAMENTO"
 

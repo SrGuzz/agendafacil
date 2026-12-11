@@ -31,7 +31,7 @@ A documentação interativa (Swagger) fica em `http://localhost:8000/docs`.
 | **RN06**: cancelar libera o horário | O cancelamento é lógico: o status vira `CANCELADO` e o registro fica no histórico. Como a RN04 só considera agendamentos ativos, o horário volta a ficar livre na hora. | — |
 | **RN07**: só confirma depois de validar | Validação e gravação acontecem numa única transação. O `commit` só ocorre depois de todas as verificações; qualquer erro desfaz tudo (`rollback`). Nas escritas, a transação começa com `BEGIN IMMEDIATE`, para que a verificação de conflito e a gravação sejam atômicas (ver FI-07). | `503 SERVICO_INDISPONIVEL` (falha de banco) ou `500 ERRO_INTERNO` (erro inesperado) |
 
-### Regra complementar criada pela equipe
+### Regra complementar (criada neste trabalho)
 
 | Regra | Descrição | Resposta |
 |---|---|---|

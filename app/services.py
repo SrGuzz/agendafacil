@@ -10,7 +10,7 @@ from app import errors
 from app.models import STATUS_ATIVO, STATUS_CANCELADO, Appointment, Service
 from app.repositories import AppointmentRepository, ServiceRepository
 
-# RN08 (regra complementar definida pela equipe): horário de funcionamento.
+# RN08 (regra complementar, criada neste trabalho): horário de funcionamento.
 OPENING_TIME = time(8, 0)
 CLOSING_TIME = time(18, 0)
 SLOT_STEP_MINUTES = 30

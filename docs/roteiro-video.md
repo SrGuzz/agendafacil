@@ -1,53 +1,56 @@
 # Vídeo demonstrativo
 
 Arquivo: [`video/AgendaFacil-video-demonstrativo.mp4`](../video/AgendaFacil-video-demonstrativo.mp4)
-(MP4, 1920×1080, 15 min 22 s).
+(MP4, 1920×1080, 15 min 24 s).
 
 O vídeo é **sem narração**: as explicações aparecem em cartões e em legendas na
 parte de baixo da tela. Tudo o que aparece executando (a API, o Swagger, os
 testes e o Locust) foi **gravado ao vivo** em 11/12/2026. Cada um dos seis
 capítulos (abertura e as cinco partes) é uma tomada contínua, sem cortes; o
-vídeo final é só a junção dessas seis tomadas, em ordem.
+vídeo final é só a junção dessas seis tomadas, em ordem. A abertura e a parte 1
+foram regravadas mais tarde no mesmo dia, para incluir a autoria e ajustar o
+texto da RN08; por isso os horários que aparecem nelas (terminal e Swagger) são
+posteriores aos das outras partes.
 
 ## Capítulos
 
 | Tempo | Parte |
 |---|---|
 | 00:00 | Abertura |
-| 00:48 | **1. Apresentação do sistema** |
-| 02:20 | 1. API iniciada ao vivo |
-| 02:30 | 1. Demonstração no Swagger |
-| 04:03 | **2. BDD** |
-| 04:45 | 2. Cenários em Gherkin |
-| 05:53 | 2. Execução dos testes BDD |
-| 06:15 | **3. Fault Injection** |
-| 07:33 | 3. Código de um teste (FI-02) |
-| 08:08 | 3. Execução dos testes de Fault Injection |
-| 08:59 | 3. FI-07: defeito reproduzido e corrigido |
-| 10:10 | **4. Teste de desempenho** |
-| 10:45 | 4. Scripts de carga |
-| 11:09 | 4. Demonstração ao vivo no Locust |
-| 12:27 | 4. Relatórios oficiais (1 minuto) |
-| 12:59 | 4. Métricas e comparação |
-| 14:37 | **5. Conclusão** |
-| 15:15 | Encerramento |
+| 00:50 | **1. Apresentação do sistema** |
+| 02:22 | 1. API iniciada ao vivo |
+| 02:32 | 1. Demonstração no Swagger |
+| 04:05 | **2. BDD** |
+| 04:47 | 2. Cenários em Gherkin |
+| 05:55 | 2. Execução dos testes BDD |
+| 06:17 | **3. Fault Injection** |
+| 07:35 | 3. Código de um teste (FI-02) |
+| 08:10 | 3. Execução dos testes de Fault Injection |
+| 09:01 | 3. FI-07: defeito reproduzido e corrigido |
+| 10:12 | **4. Teste de desempenho** |
+| 10:47 | 4. Scripts de carga |
+| 11:11 | 4. Demonstração ao vivo no Locust |
+| 12:29 | 4. Relatórios oficiais (1 minuto) |
+| 13:01 | 4. Métricas e comparação |
+| 14:39 | **5. Conclusão** |
+| 15:17 | Encerramento |
 
 ## O que o enunciado pede e onde aparece
 
 | Item pedido para o vídeo | Onde aparece |
 |---|---|
-| **1. Apresentação do sistema:** contextualização do AgendaFácil | slide "O que é o AgendaFácil" (00:53) |
-| funcionalidades escolhidas | tabela RF01 a RF05 (00:53) e regras RN01 a RN08 (01:23); cada RF chamado ao vivo no Swagger (02:30) |
-| tecnologias utilizadas | slide "Como o sistema foi construído" (01:53) |
-| **2. BDD:** apresentação de cenários implementados | arquivos `.feature` com cada cenário destacado (04:45) |
-| demonstração da execução | `pytest tests/bdd` ao vivo, 11 de 11 passando (05:53) |
-| **3. Fault Injection:** pontos de injeção | slides de estratégia e dos 7 cenários, e o código do FI-02 (06:15 a 08:08) |
-| demonstração dos testes | `pytest tests/fault_injection` ao vivo, 7 de 7 passando (08:08) |
-| discussão dos resultados | FI-07: defeito reproduzido ao vivo, correção e teste passando (08:59); slide de análise e melhorias |
-| **4. Teste de desempenho:** demonstração dos experimentos | scripts, Locust ao vivo com 10 e depois 30 usuários (10:45 a 12:27) |
-| apresentação das métricas | relatórios oficiais de 1 minuto e tabela com tempo médio, p95, RPS e taxa de erros (12:27 a 14:37) |
-| comparação dos resultados | slide "O que mudou de 10 para 30 usuários" e experimento complementar C (12:27 a 14:37) |
-| **5. Conclusão:** aprendizados, limitações e melhorias | slide de conclusão (14:37) |
+| **1. Apresentação do sistema:** contextualização do AgendaFácil | slide "O que é o AgendaFácil" (00:56) |
+| funcionalidades escolhidas | tabela RF01 a RF05 (00:56) e regras RN01 a RN08 (01:25); cada RF chamado ao vivo no Swagger (02:32) |
+| tecnologias utilizadas | slide "Como o sistema foi construído" (01:58) |
+| **2. BDD:** apresentação de cenários implementados | arquivos `.feature` com cada cenário destacado (04:47) |
+| demonstração da execução | `pytest tests/bdd` ao vivo, 11 de 11 passando (05:55) |
+| **3. Fault Injection:** pontos de injeção | slides de estratégia e dos 7 cenários, e o código do FI-02 (06:17 a 08:10) |
+| demonstração dos testes | `pytest tests/fault_injection` ao vivo, 7 de 7 passando (08:10) |
+| discussão dos resultados | FI-07: defeito reproduzido ao vivo, correção e teste passando (09:01); slide de análise e melhorias |
+| **4. Teste de desempenho:** demonstração dos experimentos | scripts, Locust ao vivo com 10 e depois 30 usuários (10:47 a 12:29) |
+| apresentação das métricas | relatórios oficiais de 1 minuto e tabela com tempo médio, p95, RPS e taxa de erros (12:29 a 14:39) |
+| comparação dos resultados | slide "O que mudou de 10 para 30 usuários" e experimento complementar C (12:29 a 14:39) |
+| **5. Conclusão:** aprendizados, limitações e melhorias | slide de conclusão (14:39) |
 | Evidências reais, não só slides | cerca de 7 dos 15 minutos mostram a aplicação e os testes executando (terminal, Swagger, Locust e relatórios, cerca de 4,5 min) ou o código-fonte do projeto (cerca de 2,5 min); os slides trazem o contexto e a análise |
 
 ## Como o vídeo foi produzido
@@ -105,5 +108,6 @@ python video/gravar_video.py --capitulos 2 3
 python video/gravar_video.py --montar
 ```
 
-Para incluir os nomes da equipe no vídeo, edite o slide `abertura` em
-`video/slides.py` antes de gravar.
+A autoria aparece no slide `abertura` (constante `AUTORIA` em `video/slides.py`).
+Depois de alterar um slide, basta regravar o capítulo em que ele aparece (por
+exemplo, `--capitulos 0` para a abertura) e rodar `--montar`.

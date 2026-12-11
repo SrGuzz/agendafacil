@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PERF = ROOT / "evidencias" / "desempenho"
+AUTORIA = "Albert Luis Pereira de Jesus"  # trabalho individual
 
 SECOES = [
     ("Apresentação do sistema", "Contexto do AgendaFácil, funcionalidades escolhidas, tecnologias e a API "
@@ -48,12 +49,13 @@ def build_slides(data_gravacao: date) -> dict[str, str]:
 
     # ------------------------------------------------------------------ abertura
     s["abertura"] = slide(f"""
-      <div style="margin-top:120px">
+      <div style="margin-top:96px">
         <div class="kicker">Trabalho Final · Teste de Software</div>
         <h1 style="font-size:120px;margin-bottom:24px">AgendaFácil</h1>
         <p style="font-size:42px;color:var(--muted);max-width:1500px">API REST de agendamento de serviços,
           avaliada com <b>BDD</b>, <b>Fault Injection</b> e <b>Teste de Desempenho</b>.</p>
-        <div class="card" style="margin-top:56px;max-width:1500px;border-color:#2f6b47">
+        <p style="font-size:40px;margin-top:34px">Trabalho individual de <b>{AUTORIA}</b></p>
+        <div class="card" style="margin-top:46px;max-width:1500px;border-color:#2f6b47">
           <p style="font-size:31px;margin:0">Vídeo <b>sem narração</b>: as explicações aparecem em cartões e
           legendas na tela. A API, os testes e a carga aparecem <b>executando de verdade</b>, gravados
           nesta máquina em {hoje}.</p>
@@ -101,7 +103,7 @@ def build_slides(data_gravacao: date) -> dict[str, str]:
         <tr><td><b>RN05</b></td><td>Só cancela agendamento que existe e ainda está ativo</td><td><code>404 / 409</code></td></tr>
         <tr><td><b>RN06</b></td><td>Cancelar libera o horário</td><td>-</td></tr>
         <tr><td><b>RN07</b></td><td>Só confirma após todas as validações, numa transação única com rollback</td><td><code>503 / 500</code></td></tr>
-        <tr><td><b>RN08</b></td><td><span class="muted">(regra da equipe)</span> atendimento entre 08:00 e 18:00</td><td><code>422</code></td></tr>
+        <tr><td><b>RN08</b></td><td><span class="muted">(regra complementar)</span> atendimento entre 08:00 e 18:00</td><td><code>422</code></td></tr>
       </table>""", 1)
 
     s["tecnologias"] = slide("""

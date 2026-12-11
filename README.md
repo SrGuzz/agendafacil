@@ -3,10 +3,10 @@
 API REST para agendamento de serviços. Sobre ela foram aplicadas três técnicas
 de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 
-> **Equipe:** _preencher com os nomes e as matrículas dos integrantes_
+> **Autoria:** Albert Luis Pereira de Jesus (trabalho individual)
 >
 > **Vídeo demonstrativo:** [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4)
-> (15 min 22 s, sem narração, com legendas; capítulos abaixo)
+> (15 min 24 s, sem narração, com legendas; capítulos abaixo)
 
 ## Resumo
 
@@ -19,23 +19,23 @@ de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 ## Vídeo demonstrativo
 
 [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4) (MP4, 1920×1080,
-15 min 22 s). O vídeo é **sem narração**: as explicações aparecem em cartões e legendas na tela. A API, o
+15 min 24 s). O vídeo é **sem narração**: as explicações aparecem em cartões e legendas na tela. A API, o
 Swagger, os testes e o Locust aparecem **executando de verdade**, gravados em 11/12/2026.
 
 | Tempo | Parte |
 |---|---|
 | 00:00 | Abertura |
-| 00:48 | **1. Apresentação do sistema:** contexto, requisitos, regras e tecnologias |
-| 02:20 | API iniciada ao vivo e demonstração de RF01 a RF05 no Swagger |
-| 04:03 | **2. BDD:** cenários em Gherkin |
-| 05:53 | Execução ao vivo dos testes BDD (11 de 11) |
-| 06:15 | **3. Fault Injection:** pontos de injeção e código de um teste |
-| 08:08 | Execução ao vivo dos testes de Fault Injection (7 de 7) |
-| 08:59 | FI-07: defeito reproduzido ao vivo, correção e teste passando |
-| 10:10 | **4. Teste de desempenho:** planejamento e scripts |
-| 11:09 | Locust ao vivo com 10 e depois 30 usuários |
-| 12:27 | Relatórios oficiais, métricas e comparação dos experimentos A e B |
-| 14:37 | **5. Conclusão:** aprendizados, limitações e melhorias |
+| 00:50 | **1. Apresentação do sistema:** contexto, requisitos, regras e tecnologias |
+| 02:22 | API iniciada ao vivo e demonstração de RF01 a RF05 no Swagger |
+| 04:05 | **2. BDD:** cenários em Gherkin |
+| 05:55 | Execução ao vivo dos testes BDD (11 de 11) |
+| 06:17 | **3. Fault Injection:** pontos de injeção e código de um teste |
+| 08:10 | Execução ao vivo dos testes de Fault Injection (7 de 7) |
+| 09:01 | FI-07: defeito reproduzido ao vivo, correção e teste passando |
+| 10:12 | **4. Teste de desempenho:** planejamento e scripts |
+| 11:11 | Locust ao vivo com 10 e depois 30 usuários |
+| 12:29 | Relatórios oficiais, métricas e comparação dos experimentos A e B |
+| 14:39 | **5. Conclusão:** aprendizados, limitações e melhorias |
 
 O checklist que liga cada item pedido no enunciado ao momento do vídeo, e as instruções para gerar o
 vídeo de novo, estão em [docs/roteiro-video.md](docs/roteiro-video.md).
