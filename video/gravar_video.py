@@ -46,6 +46,9 @@ TAKES = Path(os.environ.get("VIDEO_TAKES", Path(tempfile.gettempdir()) / "agenda
 DEMO_DB = ROOT / "demo-video.db"
 # VIDEO_RAPIDO=1: ensaio com pausas curtas, só para testar a automação (não é o vídeo final).
 RAPIDO = os.environ.get("VIDEO_RAPIDO") == "1"
+# Filtro de vídeo usado ao codificar cada capítulo. O roteiro curto (gravar_video_curto.py) troca
+# por um que converte para o padrão BT.709 de faixa limitada, que qualquer celular reproduz.
+FILTRO_VIDEO = ["-vf", "format=yuv420p"]
 
 # Legenda fixa na parte de baixo da tela, injetada em todas as páginas gravadas.
 LEGENDA_JS = r"""
@@ -143,7 +146,7 @@ class Gravador:
         destino.parent.mkdir(parents=True, exist_ok=True)
         ffmpeg = subprocess.Popen(
             ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps),
-             "-c:v", "mjpeg", "-i", "-", "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "medium",
+             "-c:v", "mjpeg", "-i", "-", *FILTRO_VIDEO, "-c:v", "libx264", "-preset", "medium",
              "-crf", "23", "-tune", "stillimage", "-g", str(fps * 10), "-movflags", "+faststart", "-an",
              str(destino)], stdin=subprocess.PIPE)
         indice, atual, dados = 0, -1, b""

@@ -39,6 +39,11 @@ def slide(conteudo: str, secao: int | None = None, extra_style: str = "") -> str
     return f"<div class='slide' style='{extra_style}'>{conteudo}</div>{rodape(secao)}"
 
 
+def compacto(conteudo: str, secao: int | None = None, zoom: float = 1.25) -> str:
+    """Slide da versão curta: pouco texto, ampliado para ficar legível também no celular."""
+    return slide(f"<div style='zoom:{zoom}'>{conteudo}</div>", secao)
+
+
 def build_slides(data_gravacao: date) -> dict[str, str]:
     perf = json.loads((PERF / "resultados.json").read_text(encoding="utf-8"))
     a, b = perf["experimentos"]
@@ -328,4 +333,103 @@ def build_slides(data_gravacao: date) -> dict[str, str]:
         <p style="font-size:38px;color:var(--muted)">Código, documentação, testes e evidências:</p>
         <p style="font-size:52px;margin-top:10px"><b>github.com/SrGuzz/agendafacil</b></p>
       </div>""")
+    # ------------------------------------------------------------------ versão curta
+    # Slides compactos do roteiro curto (video/gravar_video_curto.py): pouco texto, porque o
+    # tempo de tela vai para a API, os testes e o Locust executando.
+    s["curto-abertura"] = slide(f"""
+      <div style="margin-top:150px">
+        <div class="kicker">Trabalho Final · Teste de Software</div>
+        <h1 style="font-size:120px;margin-bottom:24px">AgendaFácil</h1>
+        <p style="font-size:44px;color:var(--muted)">Versão curta: o sistema e os testes <b>executando ao vivo</b>.</p>
+        <p style="font-size:40px;margin-top:34px">Trabalho individual de <b>{AUTORIA}</b></p>
+        <p class="muted" style="font-size:30px;margin-top:44px">Sem narração, com legendas. Gravado em {hoje}.</p>
+      </div>""")
+
+    for i, (titulo, _) in enumerate(SECOES, start=1):
+        s[f"curto-sec{i}"] = (f"<div class='section'><div class='num'>{i}</div><div class='tit'>{titulo}</div>"
+                              f"</div>{rodape(None)}")
+
+    s["curto-sistema"] = compacto("""
+      <div class="kicker">1 · Apresentação do sistema</div>
+      <h1>AgendaFácil: agendamento de serviços</h1>
+      <p class="muted" style="font-size:30px">Salão fictício: API REST, dados em SQLite e 8 regras de negócio.</p>
+      <div class="grid2" style="grid-template-columns:1.35fr .65fr;gap:40px;margin-top:10px">
+        <table style="font-size:27px">
+          <tr><td><b>RF01</b></td><td>Consultar serviços</td><td><code>GET /services</code></td></tr>
+          <tr><td><b>RF02</b></td><td>Realizar agendamento</td><td><code>POST /appointments</code></td></tr>
+          <tr><td><b>RF03</b></td><td>Consultar agendamentos</td><td><code>GET /appointments</code></td></tr>
+          <tr><td><b>RF04</b></td><td>Cancelar agendamento</td><td><code>PATCH /appointments/{id}/cancel</code></td></tr>
+          <tr><td><b>RF05</b></td><td>Verificar disponibilidade</td><td><code>GET /appointments/availability</code></td></tr>
+        </table>
+        <div class="card"><h2>Tecnologias</h2><ul>
+          <li>Python · FastAPI</li><li>SQLAlchemy · SQLite</li><li>pytest · pytest-bdd</li>
+          <li>Locust</li><li>Swagger</li></ul></div>
+      </div>""", 1, zoom=1.2)
+
+    s["curto-fi"] = compacto("""
+      <div class="kicker">3 · Fault Injection</div>
+      <h1>Pontos de injeção e os 7 cenários</h1>
+      <div class="grid2" style="grid-template-columns:.9fr 1.1fr;gap:40px">
+        <div class="card"><h2>Onde a falha entra</h2><ul>
+          <li><b>Repositórios</b> e <b>commit</b> (mock)</li>
+          <li><b>Lock real</b> no arquivo SQLite</li>
+          <li><b>Lentidão</b> com 2 clientes ao mesmo tempo</li></ul>
+          <p style="margin-top:22px">Cada teste confere a resposta, os dados e a recuperação.</p></div>
+        <table style="font-size:27px">
+          <tr><td><b>FI-01</b></td><td>commit falha ao agendar</td></tr>
+          <tr><td><b>FI-02</b></td><td>commit falha ao cancelar</td></tr>
+          <tr><td><b>FI-03</b></td><td>erro ao checar conflito</td></tr>
+          <tr><td><b>FI-04</b></td><td>banco fora do ar na leitura</td></tr>
+          <tr><td><b>FI-05</b></td><td>erro depois do INSERT</td></tr>
+          <tr><td><b>FI-06</b></td><td>lock real do SQLite</td></tr>
+          <tr><td><b>FI-07</b></td><td>lentidão + 2 clientes</td></tr>
+        </table>
+      </div>""", 3)
+
+    s["curto-fi-resultado"] = compacto("""
+      <div class="kicker">3 · Fault Injection · discussão</div>
+      <h1>O que os testes mostraram</h1>
+      <div class="grid2">
+        <div class="card"><h2>Resultados</h2><ul>
+          <li><b>7 de 7</b> cenários passando</li>
+          <li>Nenhum dado parcial gravado (<b>rollback</b>)</li>
+          <li>Erros 503 e 500 sem detalhes internos</li>
+          <li><b>FI-07</b>: defeito real encontrado e corrigido</li></ul></div>
+        <div class="card"><h2>Melhorias propostas</h2><ul>
+          <li>Retry e <code>Idempotency-Key</code> no agendamento</li>
+          <li>PostgreSQL com <i>exclusion constraint</i></li>
+          <li>Health check que testa o banco</li></ul></div>
+      </div>""", 3, zoom=1.3)
+
+    s["curto-perf"] = compacto(f"""
+      <div class="kicker">4 · Resultados oficiais · 1 minuto cada</div>
+      <h1>Experimento A × Experimento B</h1>
+      <table style="font-size:31px">
+        <tr><th>Métrica</th><th class="num">A · {a['usuarios']} usuários</th><th class="num">B · {b['usuarios']} usuários</th><th class="num">Variação</th></tr>
+        {linha('Tempo médio de resposta', 'tempo_medio_ms', 1, ' ms', True)}
+        {linha('Percentil 95 (p95)', 'p95_ms', 0, ' ms', True)}
+        {linha('Requisições por segundo (RPS)', 'rps', 1, '', True)}
+        <tr style='background:rgba(56,189,248,.07)'><td><b>Taxa de erros</b></td><td class='num'>{br(a['taxa_erros_pct'], 0)}%</td>
+            <td class='num'>{br(b['taxa_erros_pct'], 0)}%</td><td class='num'>igual</td></tr>
+      </table>
+      <p style="margin-top:34px;font-size:31px"><b>RPS quase igual</b> e <b>tempo de resposta quase triplicado</b>:
+         com 10 usuários a API já estava perto do limite, e o excedente vira fila.</p>""", 4)
+
+    s["curto-conclusao"] = compacto("""
+      <div class="kicker">5 · Conclusão</div>
+      <h1>Aprendizados, limitações e melhorias</h1>
+      <div class="grid3">
+        <div class="card"><h2>Aprendizados</h2><ul>
+          <li>BDD transforma requisito em teste executável</li>
+          <li>Fault Injection achou um defeito real</li>
+          <li>A carga mostrou o limite de uma instância</li></ul></div>
+        <div class="card"><h2>Limitações</h2><ul>
+          <li>SQLite: um escritor por vez</li>
+          <li>Carga gerada na mesma máquina</li>
+          <li>Uma execução por experimento</li></ul></div>
+        <div class="card"><h2>Melhorias</h2><ul>
+          <li>PostgreSQL com <i>exclusion constraint</i></li>
+          <li>Mais workers e cache (com 4 workers o RPS quase dobrou)</li>
+          <li>Retry e idempotência</li></ul></div>
+      </div>""", 5, zoom=1.2)
     return s

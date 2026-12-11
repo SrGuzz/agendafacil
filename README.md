@@ -5,8 +5,10 @@ de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 
 > **Autoria:** Albert Luis Pereira de Jesus (trabalho individual)
 >
-> **Vídeo demonstrativo:** [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4)
-> (15 min 24 s, sem narração, com legendas; capítulos abaixo)
+> **Vídeos demonstrativos** (sem narração, com legendas; capítulos abaixo): versão curta
+> [`video/AgendaFacil-video-curto.mp4`](video/AgendaFacil-video-curto.mp4) (6 min 35 s, foco na execução)
+> e versão completa [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4)
+> (15 min 24 s).
 
 ## Resumo
 
@@ -18,9 +20,33 @@ de teste: **BDD**, **Fault Injection** e **teste de desempenho**.
 
 ## Vídeo demonstrativo
 
-[`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4) (MP4, 1920×1080,
-15 min 24 s). O vídeo é **sem narração**: as explicações aparecem em cartões e legendas na tela. A API, o
-Swagger, os testes e o Locust aparecem **executando de verdade**, gravados em 11/12/2026.
+Há duas versões. As duas cobrem os cinco itens pedidos no enunciado, são **sem narração** (as
+explicações aparecem em cartões e legendas na tela) e mostram a API, o Swagger, os testes e o Locust
+**executando de verdade**, gravados em 11/12/2026.
+
+| Versão | Arquivo | Duração | Perfil |
+|---|---|---|---|
+| **Curta** | [`video/AgendaFacil-video-curto.mp4`](video/AgendaFacil-video-curto.mp4) | 6 min 35 s | foco na execução: cerca de 63% do tempo mostra o sistema e os testes rodando ou o código |
+| **Completa** | [`video/AgendaFacil-video-demonstrativo.mp4`](video/AgendaFacil-video-demonstrativo.mp4) | 15 min 24 s | inclui slides de estratégia, análise e melhorias de cada desafio |
+
+### Versão curta
+
+| Tempo | Parte |
+|---|---|
+| 00:00 | Abertura |
+| 00:12 | **1. Apresentação do sistema:** contexto, funcionalidades e tecnologias |
+| 00:35 | API iniciada ao vivo e RF01 a RF05 executados no Swagger, com as regras de negócio |
+| 02:07 | **2. BDD:** cenários em Gherkin |
+| 02:31 | Execução ao vivo dos testes BDD (11 de 11) |
+| 02:43 | **3. Fault Injection:** pontos de injeção e a injeção no código |
+| 03:24 | Execução ao vivo dos testes de Fault Injection (7 de 7) |
+| 03:39 | FI-07: defeito reproduzido ao vivo, correção e teste passando |
+| 04:07 | Discussão dos resultados e melhorias |
+| 04:25 | **4. Teste de desempenho:** Locust ao vivo com 10 e depois 30 usuários |
+| 05:26 | Relatórios oficiais, métricas e comparação dos experimentos A e B |
+| 06:06 | **5. Conclusão:** aprendizados, limitações e melhorias |
+
+### Versão completa
 
 | Tempo | Parte |
 |---|---|
@@ -37,8 +63,8 @@ Swagger, os testes e o Locust aparecem **executando de verdade**, gravados em 11
 | 12:29 | Relatórios oficiais, métricas e comparação dos experimentos A e B |
 | 14:39 | **5. Conclusão:** aprendizados, limitações e melhorias |
 
-O checklist que liga cada item pedido no enunciado ao momento do vídeo, e as instruções para gerar o
-vídeo de novo, estão em [docs/roteiro-video.md](docs/roteiro-video.md).
+O checklist que liga cada item pedido no enunciado ao momento de cada vídeo, e as instruções para gerar
+os vídeos de novo, estão em [docs/roteiro-video.md](docs/roteiro-video.md).
 
 ## Tecnologias
 
@@ -75,7 +101,7 @@ agendafacil/
 │   └── run_experiments.py      Orquestra os experimentos A, B (e C)
 ├── docs/                       Documentação de cada desafio e do vídeo
 ├── evidencias/                 Saídas e relatórios das execuções reais
-├── video/                      Vídeo demonstrativo (MP4) e o gerador automatizado
+├── video/                      Vídeos demonstrativos (MP4) e o gerador automatizado
 ├── requirements.txt, pytest.ini
 └── Dockerfile, docker-compose.yml (opcionais)
 ```
@@ -86,7 +112,7 @@ agendafacil/
 - [Desafio 1: BDD](docs/desafio1-bdd.md)
 - [Desafio 2: Fault Injection](docs/desafio2-fault-injection.md)
 - [Desafio 3: Teste de desempenho](docs/desafio3-desempenho.md)
-- [Vídeo demonstrativo: capítulos, checklist do enunciado e como foi gerado](docs/roteiro-video.md)
+- [Vídeos demonstrativos: capítulos, checklist do enunciado e como foram gerados](docs/roteiro-video.md)
 
 ## Instalação
 
